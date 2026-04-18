@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Torneo</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+  <h1>🔥 Torneo Free Fire 🔥</h1>
+  <input id="id" placeholder="Tu ID">
+  <br><br>
+  <button onclick="empezar()">INGRESAR</button>
+
+  <!-- 🔊 audio -->
+  <audio id="audio" src="sonido.mp3"></audio>
+
+  <script>
+    function empezar() {
+      let audio = document.getElementById("audio");
+      let id = document.getElementById("id").value;
+
+      if (id === "") {
+        alert("Poné tu ID");
+        return;
+      }
+
+      // 🔥 reproducir inmediatamente con el clic (esto lo habilita)
+      audio.play().then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+
+        // ahora sí hacemos la "broma"
+        document.body.innerHTML = "<h2>Verificando...</h2>";
+
+        setTimeout(() => {
+          audio.play(); // 💥 ahora sí suena seguro
+          document.body.innerHTML = "<h1>😈 TE TROLIÉ 😈</h1>";
+        }, 1500);
+
+      }).catch(() => {
+        alert("El navegador bloqueó el audio 😅 Probá hacer otro clic");
+      });
+    }
+  </script>
+
+</body>
+</html>
